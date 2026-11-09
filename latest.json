@@ -1,0 +1,154 @@
+{
+ "v": 1,
+ "written": 1796495990,
+ "boatUpdated": 1796495984,
+ "boatSilent": false,
+ "battery": {
+  "soc": 35.2,
+  "voltage": 13.11,
+  "current": 2.56,
+  "power": 34,
+  "consumedAh": -739.3,
+  "ahLeft": 381,
+  "timeToGo": "infinite"
+ },
+ "solar": [
+  {
+   "charger": 1,
+   "pvW": 21,
+   "batteryA": 1.6,
+   "todayKWh": 0.45,
+   "yesterdayKWh": 0.51,
+   "history": [
+    0.51,
+    0.38,
+    0.35,
+    0.29,
+    0.33
+   ],
+   "state": "bulk",
+   "error": 0
+  },
+  {
+   "charger": 2,
+   "pvW": 102,
+   "batteryA": 7.6,
+   "todayKWh": 0.51,
+   "yesterdayKWh": 0.46,
+   "history": [
+    0.46,
+    0.52,
+    0.68,
+    0.73,
+    0.7
+   ],
+   "state": "bulk",
+   "error": 0
+  },
+  {
+   "charger": 3,
+   "pvW": 28,
+   "batteryA": 2.1,
+   "todayKWh": 0.5,
+   "yesterdayKWh": 0.61,
+   "history": [
+    0.61,
+    0.49,
+    0.48,
+    0.45,
+    0.39
+   ],
+   "state": "bulk",
+   "error": 0
+  },
+  {
+   "charger": 4,
+   "pvW": 87,
+   "batteryA": 6.4,
+   "todayKWh": 0.47,
+   "yesterdayKWh": 0.44,
+   "history": [
+    0.44,
+    0.47,
+    0.6,
+    0.68,
+    0.64
+   ],
+   "state": "bulk",
+   "error": 0
+  }
+ ],
+ "alternator": {
+  "state": 0,
+  "error": 0,
+  "inV": 0,
+  "outV": 13.09,
+  "outA": 0,
+  "inA": 0
+ },
+ "water": {
+  "connectedTank": "fwd",
+  "senderV": 0.42
+ },
+ "fuelSenderV": 0,
+ "bilge": "dry",
+ "relays": {
+  "fridge": false,
+  "heater": false,
+  "anchor": false,
+  "deckStern": false,
+  "steam": false,
+  "deckBow": false,
+  "bilge": true,
+  "fan": false,
+  "running": false,
+  "tankFwd": false,
+  "tankSel": false,
+  "blower": false,
+  "fuelSh": false
+ },
+ "climate": {
+  "refUp": {
+   "tC": 14.9,
+   "rh": 35,
+   "at": 1796495956
+  },
+  "refDown": {
+   "tC": 8.2,
+   "rh": 48,
+   "at": 1796495988
+  },
+  "frzUp": {
+   "tC": 11.5,
+   "rh": 22,
+   "at": 1796495976
+  },
+  "frzDown": {
+   "tC": -1.7,
+   "rh": 48,
+   "at": 1796495955
+  },
+  "inverter": {
+   "tC": 40.7,
+   "rh": 42,
+   "at": 1796495975
+  },
+  "master": {
+   "tC": 31.6,
+   "rh": 69,
+   "at": 1796495982
+  },
+  "mainCabin": {
+   "tC": 33.2,
+   "rh": 60,
+   "at": 1796495980
+  },
+  "engine": {
+   "tC": 31.6,
+   "rh": 72,
+   "at": 1796495983
+  }
+ },
+ "flood": false,
+ "offline": []
+}
