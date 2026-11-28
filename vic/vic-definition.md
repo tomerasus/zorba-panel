@@ -107,8 +107,42 @@ firmware v557 at the time; owner then updated to v558):
    **Owner (2026-11-28): ignore, keep 14.5 V.**
 2. **Orion XS charger is disabled on purpose** (owner): switched on only when needed, because left on it drains
    1–2 A from the AGMs. Limit 40 A. Alternator size: still unknown.
+3. **Generator input (Quattro AC2).** Was 31 A (~75 % of the Westerbeke's 41.6 A). 31 A × 120 V ≈ 3.7 kW ≈ about
+   230 A of charge at most, so the generator, not the chargers, sets the charge limit. Owner set the AC2 maximum to
+   40 A, then **38 A** for margin (2026-11-28). The dongle shows AC input 2 = 38.0 A (active, green check). The
+   overview showed 13 A while inverting: that is the AC1 value (AC1 limit fixed by the configuration, "overruled
+   by remote" is off for AC1). 38 A ≈ 4.6 kW: the Quattro's 220 A (~3.5 kW AC) plus ~1 kW of loads, or later
+   Quattro + MultiPlus together with light loads. **To verify on the first generator run:** limit shows 38 A, no
+   breaker trip, generator not overheating, no voltage sag.
+4. **AC1: nothing connected** (owner). Generator on AC2. The Quattro firmware update (v557 → v558) changed the AC1
+   limit 1.0 A → 13 A; the owner rechecked the settings after the update and fixed what had changed.
+5. **Quattro float 13.90 V vs MPPT float 13.50 V.** Different, but owner keeps the current charge settings.
+6. **Wide frequency acceptance is on:** a 50 Hz source on a Quattro input would be accepted and passed to the
+   60 Hz loads. Fine as long as 50 Hz shore only goes to the MultiPlus.
+7. **Inverter compartment ~40 °C** (Quattro reading 40 °C, compartment sensor 39.3 °C). The batteries are in a
+   cooler place (owner). The Quattro gives less continuous power when hot. Compartment fan: Shelly "Victron fan"
+   (a085e3c95784), switched by the compartment sensor (XB211299192089294); it was OFF at 39.3 °C, so it switches on
+   above that. Proposal: on at ~35 °C, off at ~32 °C. Owner to decide.
 
- (all through the Quattro)
+## MultiPlus Compact visit (one visit only: hard to reach, owner 2026-11-28)
+Plan: read everything, compare with targets agreed in advance, change only what the owner approved, recheck, leave.
+At the unit:
+1. Note the front switch position (On / Off / Charger only).
+2. Connect MK3-USB (S26, VictronConnect). Screenshot Product info (firmware) and every settings page BEFORE anything.
+3. Save a settings file if offered.
+4. Firmware: update only after step 2; then recheck every page (the Quattro update changed a setting).
+5. Make only the pre-approved changes. Screenshot every page again.
+6. Optional, so this is the last visit: leave an RJ45 VE.Bus extension cable to a reachable spot (the MK3 plugs in
+   there next time), or a VE.Bus Smart dongle (check it supports this MultiPlus's firmware first).
+Targets to check (owner to approve before the visit):
+- Wide input frequency 45–65 Hz: ON (needed to accept 50 Hz shore).
+- AC input current limit: to match the 50 Hz shore supply (what supply? 120 V via a transformer?).
+- Charger: lithium ON, absorption 14.40 V, float as on the Quattro (13.90 V) or the MPPTs (13.50 V), absorption
+  time 1 h, charge current 80 A, storage off, equalization off.
+- Inverter: if nothing is on its AC output, it should not invert (charger-only), or it idles ~1 A day and night.
+- DC low shutdown: same as the Quattro (11.0 V).
+
+## Big 120 V loads (all through the Quattro)
 | Load | How used | Rough draw (to measure) |
 |------|----------|--------------------------|
 | Fridge + freezer (120 V) | 3 × ~45 min a day | ? |
@@ -198,3 +232,5 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-28 (later): AC2 max set to 38 A, but live limit shows 13 A (remote overrule). Generator run planned today.
 - 2026-11-28 (later): Owner checked the Quattro after the firmware update and fixed what had changed. Review: OK to run the
   generator at 38 A. Open: MultiPlus screenshots, fan threshold, first-run check of the 38 A limit.
+- 2026-11-28 (later): File repaired: findings 3–7 had been lost by a failed edit, now restored with the latest
+  facts. MultiPlus one-visit plan added.
