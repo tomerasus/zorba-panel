@@ -195,3 +195,4 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-28 (later): Quattro settings recorded (screenshots). Owner updated Quattro firmware v557 → v558. Findings 3–7 added.
 - 2026-11-28 (later): Owner set Quattro AC2 (generator) limit to 40 A; declined the BMV 14.2 V change; AC1 unused;
   compartment fan exists (Shelly, sensor-switched), was off at 39.3 °C.
+- 2026-11-28 (later): AC2 max set to 38 A, but live limit shows 13 A (remote overrule). Generator run planned today.
