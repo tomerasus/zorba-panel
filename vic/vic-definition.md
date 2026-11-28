@@ -248,3 +248,7 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-28 (later): MultiPlus targets agreed with the owner (charger only, 45–65 Hz on, 15 A, 14.40/13.90 V, 80 A).
 - 2026-11-28 (later): Owner: MultiPlus already wired to the generator, switched by its front button. Overload rule
   added (Quattro 27 A while the MultiPlus charges).
+- **2026-11-28 end of day 1, handoff:** Owner's generator rule: Quattro AC2 38 A when charging alone, 27 A when the
+  MultiPlus also charges (PowerControl/PowerAssist cover the loads). Next session: MultiPlus Compact visit with the
+  MK3 (agreed targets in "MultiPlus Compact visit"); check the first generator run at 38 A from latest.json /
+  history.json; still open: fan threshold (~35 °C), panel layout (which chargers are deck), alternator size.
