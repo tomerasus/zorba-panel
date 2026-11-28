@@ -134,13 +134,17 @@ At the unit:
 5. Make only the pre-approved changes. Screenshot every page again.
 6. Optional, so this is the last visit: leave an RJ45 VE.Bus extension cable to a reachable spot (the MK3 plugs in
    there next time), or a VE.Bus Smart dongle (check it supports this MultiPlus's firmware first).
-Targets to check (owner to approve before the visit):
-- Wide input frequency 45–65 Hz: ON (needed to accept 50 Hz shore).
-- AC input current limit: to match the 50 Hz shore supply (what supply? 120 V via a transformer?).
-- Charger: lithium ON, absorption 14.40 V, float as on the Quattro (13.90 V) or the MPPTs (13.50 V), absorption
-  time 1 h, charge current 80 A, storage off, equalization off.
-- Inverter: if nothing is on its AC output, it should not invert (charger-only), or it idles ~1 A day and night.
-- DC low shutdown: same as the Quattro (11.0 V).
+**Agreed targets (owner 2026-11-28):** nothing on its AC output; shore = 120 V from the marina's transformer;
+float 13.90 V like the Quattro; no extension cable/dongle for now ("maybe later"); firmware update after the
+first screenshots, then recheck.
+- Front switch: **Charger only** (nothing on its output, so no inverter idle drain).
+- Wide input frequency 45–65 Hz: **ON** (needed to accept 50 Hz shore).
+- AC input current limit: **15 A**, or the transformer's rating if that is lower. (80 A of charge ≈ 1.2–1.3 kW ≈
+  11 A at 120 V, so 15 A gives the full 80 A.)
+- Charger: lithium **ON**, absorption **14.40 V**, float **13.90 V**, absorption time **1 h**, charge current **80 A**,
+  repeated absorption as on the Quattro (7 d / 1 h), storage **off**, equalization **off**.
+- DC low shutdown 11.0 V / restart 12.6 V / pre-alarm 11.5 V (as the Quattro).
+- Anything else found different: screenshot, decide together on the spot.
 
 ## Big 120 V loads (all through the Quattro)
 | Load | How used | Rough draw (to measure) |
@@ -234,3 +238,4 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   generator at 38 A. Open: MultiPlus screenshots, fan threshold, first-run check of the 38 A limit.
 - 2026-11-28 (later): File repaired: findings 3–7 had been lost by a failed edit, now restored with the latest
   facts. MultiPlus one-visit plan added.
+- 2026-11-28 (later): MultiPlus targets agreed with the owner (charger only, 45–65 Hz on, 15 A, 14.40/13.90 V, 80 A).
