@@ -68,8 +68,10 @@ Vic does not change them. Next step: write down the current values of each charg
   Read-only: the recorder cannot switch anything. The Shelly key stays in GitHub secrets.
 - Relay names are the app's ID names: `bilge` relay = anchor-light MODE, `tankFwd` relay = sail-light MODE (nothing
   wired to them), `tankSel` = which water tank the sender reads (on = back).
-- Solar charger order (1–4) is the Shelly "Mppt" script's order. Which are arch and which deck: to confirm
-  (first snapshot: chargers 1 and 3 made less yesterday, 0.28 and 0.38 kWh vs 0.61 and 0.53).
+- Solar charger order (matched 2026-11-28 from today's Ah): **1 = ARCH PORT, 2 = ARCH STBD, 3 = DECK PORT,
+  4 = DECK STBD.** (Old note, superseded:
+  first snapshot: chargers 1 and 3 made less yesterday.) The PORT panels make less than the STBD ones (yday 21+28 Ah
+  vs 45+39 Ah; today 30+33 vs 54+52): most likely the boat's heading at anchor / shade, not the deck-panel voltage.
 
 ## Current settings (owner screenshots, 2026-11-28)
 **BMV-712:** capacity 1120 Ah · **charged voltage 14.5 V** · direction normal · discharge floor 5 % · tail current
@@ -252,3 +254,12 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   MultiPlus also charges (PowerControl/PowerAssist cover the loads). Next session: MultiPlus Compact visit with the
   MK3 (agreed targets in "MultiPlus Compact visit"); check the first generator run at 38 A from latest.json /
   history.json; still open: fan threshold (~35 °C), panel layout (which chargers are deck), alternator size.
+- 2026-11-28 evening: **First generator run at 38 A.** Ran ~17:50–21:30 UTC (3 h 40). SoC 19 % → 73 % (~610 Ah).
+  Battery current +167 A at the start (with 23 A solar) to +143 A at the end (no solar): the Quattro gave a steady
+  **~145–150 A, not 220 A.** Dongle: 14.07 V at the Quattro, AC input ~2.7 kW (~23 A of the 38 A allowed), loads
+  ~200 W. BMV at the same time: 13.54 V. So the input limit was NOT the brake. Suspects: (1) **0.5 V drop between
+  the Quattro and the battery** at ~150 A (~3.3 mΩ, ~80 W of heat in cables/fuse/switch/lugs) — check connections
+  hot, consider the Quattro's voltage-sense wires to the Lynx; (2) **heat:** inverter chamber rose to 47 °C with the
+  fan on, Victron chargers reduce current when hot; (3) the live input limit (overview "A" icon) during the run —
+  not seen. Generator used only ~55 % of 5 kW: with the MultiPlus on too (Quattro at 27 A), ~+80 A was possible.
+  Fridge/freezer back to 5.8 / -0.8 °C. Arch port MPPT shows weak Bluetooth in VictronConnect.
