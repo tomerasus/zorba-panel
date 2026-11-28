@@ -138,6 +138,13 @@ At the unit:
 float 13.90 V like the Quattro; no extension cable/dongle for now ("maybe later"); firmware update after the
 first screenshots, then recheck.
 - Front switch: **Charger only** (nothing on its output, so no inverter idle drain).
+- **The MultiPlus is ALSO fed by the generator** (owner 2026-11-28); the owner switches it on/off with its front
+  button. Use "Charger only" (not "On") whenever it is on, so it never inverts when the generator stops.
+- **Generator overload risk when both charge:** the Quattro's 38 A limit does not see the MultiPlus. Quattro 38 A +
+  MultiPlus ~11 A (80 A charge) ≈ 49 A > the Westerbeke's 41.6 A. (Probably why "more margin trips the breaker"
+  earlier: 31 + 11 ≈ 42 A.) Rule: Quattro AC2 limit + MultiPlus input limit ≤ ~38 A. Procedure: lower the
+  Quattro's AC2 limit to **27 A** in VictronConnect (dongle overview, AC2 is overruled by remote) BEFORE switching
+  the MultiPlus on; back to 38 A after switching it off. Both together ≈ 280 A of charge with no other loads.
 - Wide input frequency 45–65 Hz: **ON** (needed to accept 50 Hz shore).
 - AC input current limit: **15 A**, or the transformer's rating if that is lower. (80 A of charge ≈ 1.2–1.3 kW ≈
   11 A at 120 V, so 15 A gives the full 80 A.)
@@ -239,3 +246,5 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-28 (later): File repaired: findings 3–7 had been lost by a failed edit, now restored with the latest
   facts. MultiPlus one-visit plan added.
 - 2026-11-28 (later): MultiPlus targets agreed with the owner (charger only, 45–65 Hz on, 15 A, 14.40/13.90 V, 80 A).
+- 2026-11-28 (later): Owner: MultiPlus already wired to the generator, switched by its front button. Overload rule
+  added (Quattro 27 A while the MultiPlus charges).
