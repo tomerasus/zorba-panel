@@ -82,7 +82,20 @@ absorption 14.40 V · float 13.50 V · equalization disabled · temperature comp
 cut-off 5 °C. (All four MPPTs have the same settings, owner confirmed.)
 **Orion XS 12/12-70:** function charger · **charger DISABLED** · input current 40 A · output current 40 A ·
 input voltage lock-out 12.5 V / restart 12.8 V. Battery settings not visible while disabled.
-**Quattro / MultiPlus:** no screenshots yet.
+**Quattro 12/5000/220-2x100 120V** (VictronConnect via MK3-USB on the S26, screenshots 2026-11-28 12:18–12:20 local,
+firmware v557 at the time; owner then updated to v558):
+- General: system 60 Hz · **AC1 input current limit 1.0 A** (not overruled by remote) · **AC2 input current limit
+  31.0 A** (overruled by remote: ON) · dynamic current limit off · built-in battery monitor off.
+- Grid: wide frequency 45–65 Hz accepted: ON · UPS function off · AC low disconnect 97 V / connect 100 V ·
+  high connect 133 V / disconnect 134 V · grid code none.
+- Inverter: 120 V · ground relay ON · DC low shutdown 11.00 V · restart 12.60 V · pre-alarm 11.50 V · low-SoC
+  shutdown disabled · AES off · PowerAssist ON · assist current boost factor 0.7.
+- Charger: enabled · 220 A · absorption 14.40 V · **float 13.90 V** · repeated absorption every 7 d for 1 h ·
+  absorption time 1 h · low-temp cut-off disabled · charge curve fixed · lithium ON · storage off · equalization off ·
+  weak AC off · stop after excessive bulk off.
+- AC input control: conditional connection off. Advanced: prioritize other energy sources off (sustain 13.00 V).
+- Live at 12:18: inverting 679 W, battery 12.77 V, -55 A, temperature 40 °C. AC in 1: 0 V.
+**MultiPlus Compact:** no screenshots yet.
 
 ### Findings from the settings
 1. **BMV charged voltage 14.5 V is above the MPPT absorption 14.40 V.** The BMV only resets to 100 % when the
@@ -90,6 +103,7 @@ input voltage lock-out 12.5 V / restart 12.8 V. Battery settings not visible whi
    above 14.4 V, the BMV never synchronises and the SoC drifts. Last 7 days: highest SoC 94.4 %, never 100 %.
    Usual Victron practice: charged voltage about 0.2 V below the lowest absorption voltage (here ~14.2 V).
    This is a BMV monitor setting, not a battery charge setting. Owner to decide.
+   Quattro absorption is also 14.40 V, so 14.2 V is below every charger. Recommended: 14.2 V.
 2. **Orion XS charger is disabled on purpose** (owner): switched on only when needed, because left on it drains
    1–2 A from the AGMs. Limit 40 A. Alternator size: still unknown.
 
@@ -177,3 +191,4 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   settings next, by MK3-USB on the laptop (screenshots, and a saved settings file as a backup).
 - 2026-11-28 (later): Owner's rule recorded: no change to anything without explicit permission. Quattro settings to
   come from the S26 (VictronConnect + MK3-USB via USB-C OTG).
+- 2026-11-28 (later): Quattro settings recorded (screenshots). Owner updated Quattro firmware v557 → v558. Findings 3–7 added.
