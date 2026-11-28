@@ -31,7 +31,7 @@ Westerbeke generator.
 | **MultiPlus Compact 12/2000/80-50 120V** | 80 A charger. Its job: charging from **50 Hz shore power**, so the Quattro keeps the boat on its own 60 Hz. Also the backup charger if the Quattro's charger can't be used. **No Bluetooth.** Settings need an MK3-USB cable and a computer. |
 | **BMV-712 Smart** (with display) | Battery monitor for the house bank. |
 | **4 × SmartSolar MPPT 100/30** | One panel each, two kinds, both labelled **Renogy RSP200D, 200 W** (owner photos 2026-11-28): **Arch panels:** Voc 27 V, Isc 9.66 A, Vmp 22.6 V, Imp 8.85 A, 1650×670 mm, max series fuse 15 A. **Deck panels:** Voc 23 V, Isc 11.05 A, Vmp 19.2 V, Imp 10.42 A, 1491×699 mm, max series fuse 20 A. Both: Voc -0.28 %/°C, Pmax -0.37 %/°C. How many of each: to confirm (2 + 2?). About 14–15 A at most per MPPT, **~60 A / 800 W peak** in total. |
-| **Orion XS 12/12-70** | Engine AGM bank → house bank charger, 70 A. |
+| **Orion XS 12/12-50A** (VictronConnect shows 12V/12V-50A, v1.15; earlier notes said 70 A) | Engine AGM bank → house bank charger, limit set 40 A. |
 | **House bank** | 4 × ECO-WORTHY 12 V 280 Ah LiFePO4, Bluetooth, in parallel = **1120 Ah**. Per battery (from ECO-WORTHY listings, to confirm on the datasheet): max charge 160 A, 200 A BMS, charging cut off below about -7 °C. So the bank takes about 640 A of charge. |
 | **Engine bank** | 2 × AGM 210 Ah. Charged only by the alternator. Nothing charges it at anchor. |
 | **Generator** | Westerbeke 5.0 BCDB, 60 Hz, -614, 120 V, 1800 rpm. **Rated 41.6 A** (data plate, owner 2026-11-28). Proposed Quattro generator input limit ≈ 35 A (~85 %). |
@@ -263,3 +263,10 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   fan on, Victron chargers reduce current when hot; (3) the live input limit (overview "A" icon) during the run —
   not seen. Generator used only ~55 % of 5 kW: with the MultiPlus on too (Quattro at 27 A), ~+80 A was possible.
   Fridge/freezer back to 5.8 / -0.8 °C. Arch port MPPT shows weak Bluetooth in VictronConnect.
+- 2026-11-28 evening, charge-cap diagnosis: VE.Smart network "ZORBA" (BMV sends voltage + current sense; members:
+  4 MPPTs, Orion XS 12/12-50A, VE.Bus Smart dongle); no network limits. Everything passes the shunt. During the
+  run: Quattro itself says **Bulk, 157 A, 14.07 V, 47 °C, input limit 39 A, AC out 203 W.** Newmar AC panel meter:
+  ~11x V, ~2.7 kW, 61 Hz, PF 0.88 (≈ 3.1 kVA, ~25–27 A). So the generator side is fine and not limited; the Quattro
+  itself produces only ~157 A in bulk. Ruled out: input limit, charge-current setting (220 A), absorption,
+  temperature LED, network limit, shunt bypass. **Prime suspect: heat derating** (compartment 47 °C; ratings are at
+  25 °C). Test proposed: strong airflow directly on the Quattro / compartment open for 15–20 min, watch the current.
