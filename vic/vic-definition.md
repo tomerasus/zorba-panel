@@ -104,6 +104,7 @@ firmware v557 at the time; owner then updated to v558):
    Usual Victron practice: charged voltage about 0.2 V below the lowest absorption voltage (here ~14.2 V).
    This is a BMV monitor setting, not a battery charge setting. Owner to decide.
    Quattro absorption is also 14.40 V, so 14.2 V is below every charger. Recommended: 14.2 V.
+   **Owner (2026-11-28): ignore, keep 14.5 V.**
 2. **Orion XS charger is disabled on purpose** (owner): switched on only when needed, because left on it drains
    1–2 A from the AGMs. Limit 40 A. Alternator size: still unknown.
 
@@ -192,3 +193,5 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-28 (later): Owner's rule recorded: no change to anything without explicit permission. Quattro settings to
   come from the S26 (VictronConnect + MK3-USB via USB-C OTG).
 - 2026-11-28 (later): Quattro settings recorded (screenshots). Owner updated Quattro firmware v557 → v558. Findings 3–7 added.
+- 2026-11-28 (later): Owner set Quattro AC2 (generator) limit to 40 A; declined the BMV 14.2 V change; AC1 unused;
+  compartment fan exists (Shelly, sensor-switched), was off at 39.3 °C.
