@@ -305,3 +305,7 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   watts** (none are PM models) → loads are measured from battery-current steps when their relay switches.
   Owner asked for 48 h: generator, panels, fridge, dive compressor (no Shelly: takes all the generator gives plus
   battery), maybe water heater. Analysis due ~2026-12-01 23:00 UTC.
+- 2026-11-29: Dive compressor (owner): sporadic, not daily routine. When it runs everything else is off; it takes all
+  the generator gives plus battery via PowerAssist; the inverter alone cannot run it. Not part of the daily budget:
+  measure it per fill session when it happens (battery Ah drawn per session). Run it with the Quattro at 39 A and the
+  MultiPlus off.
