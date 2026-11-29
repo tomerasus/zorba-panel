@@ -287,3 +287,5 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-29: Owner's rule recorded: Ah, never kWh.
 - 2026-11-29: First alternator charge in the data: ~44 Ah, 12:35–14:25 UTC, ~30 A steady, then 10–20 A. Below the 40 A
   limit: check the Orion's input V/A live (latest.json alternator.inV/inA) on the next engine run.
+- 2026-11-29 ~22:19 UTC generator run #2, dongle out of the cabinet: Quattro **bulk 185.7 A at 14.02 V, 33 °C**, limit 39 A,
+  AC out 80 W. vs run #1: 157 A at 47 °C. **+29 A from fixing the false battery temperature.** Still ~34 A short of 220 A.
