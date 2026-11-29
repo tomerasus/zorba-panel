@@ -297,3 +297,6 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-29 ~22:4x UTC: owner: power blinked off/on again when the fridge started, generator running. Fix plan (owner to
   approve, MK3 needed): 1) read "Grid disconnect reason" on the dongle Detailed tab right after an event; 2) Dynamic
   current limit ON; 3) if still: Weak AC input ON (costs ~20 % charge current); 4) hardware: soft starter on the fridge.
+- 2026-11-29 ~22:40 UTC: Owner turned ON "Dynamic current limit" on the Quattro (owner's own change). Trial: does the generator
+  stay connected through fridge starts? If a blink still happens: read "Grid disconnect reason" (dongle Detailed tab).
+  Same moment: battery charge 174 A → 144 A with the fridge on and the chamber 38.8 → 41.7 °C.
