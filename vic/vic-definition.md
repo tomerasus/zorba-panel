@@ -272,3 +272,12 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   25 °C). Test proposed: strong airflow directly on the Quattro / compartment open for 15–20 min, watch the current.
 - 2026-11-29: Owner moved the VE.Bus Smart dongle out of the inverter cabinet (now ~34 °C). Next generator run: does the
   Quattro temperature reading drop, and does bulk current rise above ~157 A? Baseline run 2026-11-28: ~145–157 A at 47 °C.
+- 2026-11-29 shutdown handoff: dongle out of the cabinet → Quattro now reads 34 °C (sensor is in the dongle body).
+  At 17:55 UTC: SoC 60 %, 13.08 V, inverting ~1.2 kW. **Open, in order:**
+  1. Generator test: bulk current with the dongle at 34 °C vs baseline ~157 A at 47 °C (read history.json /
+     latest.json, ask the owner for the dongle overview). If no gain: DC side (0.5 V Quattro→battery drop: touch /
+     IR / clamp test of lugs, fuse, switch, Lynx; dongle sense wires to the battery side of the Lynx).
+  2. MultiPlus Compact one-visit with the MK3 (targets agreed above). Generator rule: Quattro 38–39 A alone,
+     27 A with the MultiPlus on "Charger only".
+  3. Smaller: fan switch-on temperature (~35 °C), alternator size.
+  Live data: run workflow "Record boat history" (record.yml, branch main), then read latest.json on branch data.
