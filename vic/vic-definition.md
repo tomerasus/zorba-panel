@@ -294,3 +294,6 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   the battery-current step (best with generator off, no other big load changes). Recorder upgrade (Shelly W/energy +
   relay states) offered, not approved yet. Also: fridge start sometimes makes the boat power blink on the generator →
   proposed "Dynamic current limit" (Quattro General, now off), for the MK3 day; owner to confirm when it happens.
+- 2026-11-29 ~22:4x UTC: owner: power blinked off/on again when the fridge started, generator running. Fix plan (owner to
+  approve, MK3 needed): 1) read "Grid disconnect reason" on the dongle Detailed tab right after an event; 2) Dynamic
+  current limit ON; 3) if still: Weak AC input ON (costs ~20 % charge current); 4) hardware: soft starter on the fridge.
