@@ -289,3 +289,8 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   limit: check the Orion's input V/A live (latest.json alternator.inV/inA) on the next engine run.
 - 2026-11-29 ~22:19 UTC generator run #2, dongle out of the cabinet: Quattro **bulk 185.7 A at 14.02 V, 33 °C**, limit 39 A,
   AC out 80 W. vs run #1: 157 A at 47 °C. **+29 A from fixing the false battery temperature.** Still ~34 A short of 220 A.
+- 2026-11-29: Goal: fridge+freezer (120 V, Shelly a085e3c82c4c, ~3 × 45 min a day) Ah per 24 h for the energy budget.
+  Plan for 2026-11-30: owner tells Vic each fridge ON and OFF; Vic triggers fresh readings before/after and measures
+  the battery-current step (best with generator off, no other big load changes). Recorder upgrade (Shelly W/energy +
+  relay states) offered, not approved yet. Also: fridge start sometimes makes the boat power blink on the generator →
+  proposed "Dynamic current limit" (Quattro General, now off), for the MK3 day; owner to confirm when it happens.
