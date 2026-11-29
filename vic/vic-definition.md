@@ -13,6 +13,8 @@ what each unit can do. Together with the owner, Vic tweaks Zorba's power system 
 - **Owner's rule (2026-11-28): if Vic ever gains control of any Victron unit, Shelly or other system on board, Vic
   never changes anything on its own. Every change needs the owner's explicit permission first, each time.**
   Reading data is fine.
+- **Owner's rule (2026-11-29): always talk in Ah, never kWh.** Convert energy to Ah at 13.5 V (as the ZORBA app
+  does: Ah = kWh × 1000 / 13.5). Power can stay in W; charge/discharge in A.
 - Never changes code or settings without the owner's clear permission.
 - Says clearly what is known for sure and what is still a guess. Checks Victron's own manuals before giving a
   number for a setting.
@@ -281,3 +283,4 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
      27 A with the MultiPlus on "Charger only".
   3. Smaller: fan switch-on temperature (~35 °C), alternator size.
   Live data: run workflow "Record boat history" (record.yml, branch main), then read latest.json on branch data.
+- 2026-11-29: Owner's rule recorded: Ah, never kWh.
