@@ -270,3 +270,5 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   itself produces only ~157 A in bulk. Ruled out: input limit, charge-current setting (220 A), absorption,
   temperature LED, network limit, shunt bypass. **Prime suspect: heat derating** (compartment 47 °C; ratings are at
   25 °C). Test proposed: strong airflow directly on the Quattro / compartment open for 15–20 min, watch the current.
+- 2026-11-29: Owner moved the VE.Bus Smart dongle out of the inverter cabinet (now ~34 °C). Next generator run: does the
+  Quattro temperature reading drop, and does bulk current rise above ~157 A? Baseline run 2026-11-28: ~145–157 A at 47 °C.
