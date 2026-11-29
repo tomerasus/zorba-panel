@@ -110,7 +110,8 @@ firmware v557 at the time; owner then updated to v558):
    Quattro absorption is also 14.40 V, so 14.2 V is below every charger. Recommended: 14.2 V.
    **Owner (2026-11-28): ignore, keep 14.5 V.**
 2. **Orion XS charger is disabled on purpose** (owner): switched on only when needed, because left on it drains
-   1–2 A from the AGMs. Limit 40 A. Alternator size: still unknown.
+   1–2 A from the AGMs. Limit 40 A. **Alternator: 80 A** (owner 2026-11-29). 40 A ≈ half the rating: a sensible
+   sustained load for a marine alternator (it also feeds the AGMs and engine loads); do not raise it.
 3. **Generator input (Quattro AC2).** Was 31 A (~75 % of the Westerbeke's 41.6 A). 31 A × 120 V ≈ 3.7 kW ≈ about
    230 A of charge at most, so the generator, not the chargers, sets the charge limit. Owner set the AC2 maximum to
    40 A, then **38 A** for margin (2026-11-28). The dongle shows AC input 2 = 38.0 A (active, green check). The
@@ -281,6 +282,8 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
      IR / clamp test of lugs, fuse, switch, Lynx; dongle sense wires to the battery side of the Lynx).
   2. MultiPlus Compact one-visit with the MK3 (targets agreed above). Generator rule: Quattro 38–39 A alone,
      27 A with the MultiPlus on "Charger only".
-  3. Smaller: fan switch-on temperature (~35 °C), alternator size.
+  3. Smaller: fan switch-on temperature (~35 °C); why the Orion gives ~30 A not 40 A (alternator is 80 A).
   Live data: run workflow "Record boat history" (record.yml, branch main), then read latest.json on branch data.
 - 2026-11-29: Owner's rule recorded: Ah, never kWh.
+- 2026-11-29: First alternator charge in the data: ~44 Ah, 12:35–14:25 UTC, ~30 A steady, then 10–20 A. Below the 40 A
+  limit: check the Orion's input V/A live (latest.json alternator.inV/inA) on the next engine run.
