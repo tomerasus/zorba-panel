@@ -300,3 +300,8 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-29 ~22:40 UTC: Owner turned ON "Dynamic current limit" on the Quattro (owner's own change). Trial: does the generator
   stay connected through fridge starts? If a blink still happens: read "Grid disconnect reason" (dongle Detailed tab).
   Same moment: battery charge 174 A → 144 A with the fridge on and the chamber 38.8 → 41.7 °C.
+- 2026-11-29 22:58 UTC: **loads.json recording started** (recorder on main, every ~10 min, kept 7 days): battery SoC/V/A,
+  solar A, alternator A, every Shelly relay on/off, watts+Wh for metering Shellys. First row: **no Shelly reports
+  watts** (none are PM models) → loads are measured from battery-current steps when their relay switches.
+  Owner asked for 48 h: generator, panels, fridge, dive compressor (no Shelly: takes all the generator gives plus
+  battery), maybe water heater. Analysis due ~2026-12-01 23:00 UTC.
