@@ -42,6 +42,6 @@ jobs:
           cd data
           git config user.name "zorba-recorder"
           git config user.email "zorba-recorder@users.noreply.github.com"
-          git add history.json latest.json
+          git add history.json latest.json loads.json
           git commit -q --amend -m "Zorba history" 2>/dev/null || git commit -q -m "Zorba history"
           git push -q --force origin data

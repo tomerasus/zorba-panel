@@ -91,7 +91,9 @@ if (altSeg) { const f = altSeg.slice(1).split(',');
 for (const [id, s] of Object.entries(st)) {
   const k = nameOf[id] || id;
   if ((s.cloud?.connected ?? s._dev_info?.online) === false) snap.offline.push(k);
-  if (s['switch:0']) snap.relays[k] = !!s['switch:0'].output;
+  if (s['switch:0']) { const sw = s['switch:0']; snap.relays[k] = !!sw.output;
+    // metering Shellys (PM models) also report watts and an energy counter (Wh since the Shelly started)
+    if (typeof sw.apower === 'number') (snap.meters ??= {})[k] = {W: sw.apower, Wh: sw.aenergy?.total ?? null, V: sw.voltage ?? null}; }
   if (s['temperature:0']) snap.climate[k] = {tC: s['temperature:0'].tC ?? null, rh: s['humidity:0']?.rh ?? null, at: utcS(s._updated)};
   if (s['flood:0']) snap.flood = !!s['flood:0'].alarm;
   if (id === NAMES.bilge) snap.bilge = typeof s['input:0']?.state === 'boolean' ? (s['input:0'].state ? 'wet' : 'dry') : 'unknown';
@@ -101,3 +103,20 @@ for (const [id, s] of Object.entries(st)) {
 const LATEST = FILE.replace(/[^/]*$/, 'latest.json');
 writeFileSync(LATEST, JSON.stringify(snap, null, 1));
 console.log('snapshot written:', LATEST);
+
+// ---- loads.json: one row per run (kept 7 days) to work out what each load costs in Ah ----
+// Row: {t, soc, V, A (battery, + = charging), sol (solar A, 4 chargers), alt (alternator out A),
+//       on: {relay: 1/0 for every Shelly relay}, m: {relay: [W, Wh counter]} for metering Shellys only}
+// Generator and big AC loads (e.g. the dive compressor) have no Shelly: they are read from the battery current.
+const LOADS = FILE.replace(/[^/]*$/, 'loads.json');
+const loads = existsSync(LOADS) ? JSON.parse(readFileSync(LOADS, 'utf8')) : {v: 1, rows: []};
+if (!snap.boatSilent && snap.battery) {
+  const solA = snap.solar.reduce((a, c) => a + (c.batteryA || 0), 0);
+  loads.rows.push({t: now, soc: snap.battery.soc, V: snap.battery.voltage, A: snap.battery.current,
+    sol: Math.round(solA * 10) / 10, alt: snap.alternator?.outA ?? null,
+    on: Object.fromEntries(Object.entries(snap.relays).map(([k, v]) => [k, v ? 1 : 0])),
+    m: Object.fromEntries(Object.entries(snap.meters || {}).map(([k, v]) => [k, [v.W, v.Wh]]))});
+}
+loads.rows = loads.rows.filter(r => r.t > now - KEEP_S);
+writeFileSync(LOADS, JSON.stringify(loads));
+console.log('loads rows kept:', loads.rows.length);
