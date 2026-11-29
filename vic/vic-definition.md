@@ -309,3 +309,6 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   the generator gives plus battery via PowerAssist; the inverter alone cannot run it. Not part of the daily budget:
   measure it per fill session when it happens (battery Ah drawn per session). Run it with the Quattro at 39 A and the
   MultiPlus off.
+- 2026-11-29: Compressor = **Max-Air 35, 120 V.** A Max-Air MA-35 manual: 3 HP, full load 30 A at 120 V @ 3000 psi (a distributor
+  lists a 5.5 HP 110 V version; to confirm on the motor label). At 31 A limit it needed battery help; at 39 A the
+  generator should carry the running load (~30 A) itself, the start surge from the battery via PowerAssist.
