@@ -357,3 +357,4 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   First week: solar 135–170 Ah/day; house use 600–750 Ah/day without generator; generator 2–7 h/day, 220–880 Ah.
   Plan: daily report until ~Dec 3–4, then a final report splitting base load / fridge / water heater / other.
   Owner may message big non-Shelly loads (laundry, watermaker, cooking, compressor) to name the "other" category.
+- 2026-11-30: Compressor running on the generator (taps 9, 39 A) and the battery still charging ~50 A (owner).
