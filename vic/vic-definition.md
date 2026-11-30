@@ -326,3 +326,7 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-30: Compressor session ~00:00–00:30 UTC at 39 A: battery kept charging +44–51 A → **0 Ah from the battery**; it
   slows charging by ~100 A while running. Plan for tomorrow (cold generator): owner moves a capacitor lead one tap up.
   126 V no-load is the CEILING, not the target; the goal is full load (compressor) ≥ 110–115 V.
+- 2026-11-30 **Fridge night run (clean: no generator, no solar), recorded:** on between 01:15–01:25 local (05:15–05:25 UTC),
+  off between 02:45–02:55 local → ~1 h 30 min. Baseline draw without fridge ~13 A. With fridge: ~85 A for the first ~40 min
+  (fridge ≈ +72 A), then ~68 A (fridge ≈ +55 A) to the end. **≈ 95 Ah from the battery for this run** (SoC 75.6 → 65.0 %
+  over 100 min = 119 Ah, minus ~22 Ah baseline). Local time = UTC − 4.
