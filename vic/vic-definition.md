@@ -323,3 +323,6 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   Vic guidance: generator OFF + capacitor discharged before touching; one step at a time; check no-load stays under
   ~126 V (Quattro high disconnect 134 V) and full load with the compressor reaches ~110–115 V+; follow the Westerbeke
   manual table. Measure at the generator first so a cable loss is not hidden.
+- 2026-11-30: Compressor session ~00:00–00:30 UTC at 39 A: battery kept charging +44–51 A → **0 Ah from the battery**; it
+  slows charging by ~100 A while running. Plan for tomorrow (cold generator): owner moves a capacitor lead one tap up.
+  126 V no-load is the CEILING, not the target; the goal is full load (compressor) ≥ 110–115 V.
