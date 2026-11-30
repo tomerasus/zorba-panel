@@ -358,3 +358,5 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   Plan: daily report until ~Dec 3–4, then a final report splitting base load / fridge / water heater / other.
   Owner may message big non-Shelly loads (laundry, watermaker, cooking, compressor) to name the "other" category.
 - 2026-11-30: Compressor running on the generator (taps 9, 39 A) and the battery still charging ~50 A (owner).
+- 2026-11-30: **No blink on the compressor start** after capacitor taps 8 → 9 (109 V under load). Blink problem solved for
+  now; no need to change the Quattro AC low-voltage disconnect. Still worth later: no-load frequency check, capacitor test.
