@@ -319,3 +319,7 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   220 A / 14.40 / 13.90 / lithium ON, weak AC off, UPS off. Next: measure generator voltage AT the generator under load
   (generator low → Westerbeke voltage adjustment; generator OK → voltage drop in the cable run). Bridge option (owner to
   approve): AC low disconnect 97 → ~92 V, connect 100 → ~95 V.
+- 2026-11-30: Owner: Westerbeke voltage is set by the capacitor connections (exciter capacitor taps); owner can raise it.
+  Vic guidance: generator OFF + capacitor discharged before touching; one step at a time; check no-load stays under
+  ~126 V (Quattro high disconnect 134 V) and full load with the compressor reaches ~110–115 V+; follow the Westerbeke
+  manual table. Measure at the generator first so a cable loss is not hidden.
