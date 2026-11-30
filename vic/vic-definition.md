@@ -174,6 +174,10 @@ first screenshots, then recheck.
 
 Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 12 V bank at full load.
 
+## Base load (owner 2026-11-30)
+Always running: Starlink, phone chargers, pumps, electronics: **13–16 A** from the battery (measured at night: ~13 A).
+≈ **310–385 Ah per 24 h** on its own. Every load measurement subtracts this baseline (load just before/after the run).
+
 ## Fridge run log (owner asked 2026-11-30: amps and duration for each run)
 Built from `loads.json` with `vic/fridge_runs.py` (`git show origin/data:loads.json | python3 vic/fridge_runs.py`).
 House load = solar + alternator − battery current; fridge A = load during the run − load just before/after.
