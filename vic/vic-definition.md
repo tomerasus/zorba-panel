@@ -352,3 +352,8 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   110–115 V goal. Next: (1) test a fridge/compressor start for blinks; (2) check no-load frequency (BCD voltage follows
   rpm; Westerbeke spec no-load ~61.5–62 Hz, check manual) and governor; (3) aging capacitors lose µF → test or replace
   (common cause of low BCD voltage). Bridge: Quattro AC low disconnect 97 → ~92 V (owner to approve).
+- 2026-11-30: Owner: "take even a few days but bring solid data on our whole system". Built vic/system_report.py
+  (daily Ah: solar, alternator, generator h + Ah into battery, house use in non-generator hours, fridge runs/Ah).
+  First week: solar 135–170 Ah/day; house use 600–750 Ah/day without generator; generator 2–7 h/day, 220–880 Ah.
+  Plan: daily report until ~Dec 3–4, then a final report splitting base load / fridge / water heater / other.
+  Owner may message big non-Shelly loads (laundry, watermaker, cooking, compressor) to name the "other" category.
