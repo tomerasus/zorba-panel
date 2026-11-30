@@ -347,3 +347,8 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   over 100 min = 119 Ah, minus ~22 Ah baseline). Local time = UTC − 4.
 - 2026-11-30: Fridge run log started (section above); script vic/fridge_runs.py.
 - 2026-11-30: Fridge run 3 logged (111 Ah). Generator started 12:35–12:45 local: battery +146–160 A (Quattro ~150 A), chamber 38.5 °C.
+- 2026-11-30: Owner moved BOTH Westerbeke exciter capacitors from tap 8 to tap 9 (taps 7/8/9; 9 is the highest).
+  No-load 110 → **119 V**; under load **109 V** (was 101). Margin above the 97 V disconnect: 4 V → 12 V. Still below the
+  110–115 V goal. Next: (1) test a fridge/compressor start for blinks; (2) check no-load frequency (BCD voltage follows
+  rpm; Westerbeke spec no-load ~61.5–62 Hz, check manual) and governor; (3) aging capacitors lose µF → test or replace
+  (common cause of low BCD voltage). Bridge: Quattro AC low disconnect 97 → ~92 V (owner to approve).
