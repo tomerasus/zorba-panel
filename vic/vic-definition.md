@@ -187,6 +187,7 @@ Runs with the generator charging cannot be measured from the battery. Times loca
 |---|---|---|---|---|---|---|
 | 1 | 11-29 ~18:30 | 11-29 19:50 | ~80 | — | — | generator on: not measurable |
 | 2 | 11-30 01:20 | 11-30 02:50 | ~90 | 73 → 54 | **93** | clean (no generator, no sun) |
+| 3 | 11-30 10:20 | 11-30 11:50 | ~90 | 75 → 62 | **111** | sun on, measured with solar; baseline ~20 A (busier daytime) |
 
 ## Tweaking ideas (to discuss, nothing done yet)
 1. **Lithium charge settings on every charger, matched.** Quattro, MultiPlus Compact, 4 MPPTs and the Orion XS
@@ -345,3 +346,4 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   (fridge ≈ +72 A), then ~68 A (fridge ≈ +55 A) to the end. **≈ 95 Ah from the battery for this run** (SoC 75.6 → 65.0 %
   over 100 min = 119 Ah, minus ~22 Ah baseline). Local time = UTC − 4.
 - 2026-11-30: Fridge run log started (section above); script vic/fridge_runs.py.
+- 2026-11-30: Fridge run 3 logged (111 Ah). Generator started 12:35–12:45 local: battery +146–160 A (Quattro ~150 A), chamber 38.5 °C.
