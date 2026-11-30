@@ -174,6 +174,16 @@ first screenshots, then recheck.
 
 Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 12 V bank at full load.
 
+## Fridge run log (owner asked 2026-11-30: amps and duration for each run)
+Built from `loads.json` with `vic/fridge_runs.py` (`git show origin/data:loads.json | python3 vic/fridge_runs.py`).
+House load = solar + alternator − battery current; fridge A = load during the run − load just before/after.
+Runs with the generator charging cannot be measured from the battery. Times local (UTC − 4), ±10 min.
+
+| # | Start | End | Minutes | Fridge A (first → last) | Ah from battery | Note |
+|---|---|---|---|---|---|---|
+| 1 | 11-29 ~18:30 | 11-29 19:50 | ~80 | — | — | generator on: not measurable |
+| 2 | 11-30 01:20 | 11-30 02:50 | ~90 | 73 → 54 | **93** | clean (no generator, no sun) |
+
 ## Tweaking ideas (to discuss, nothing done yet)
 1. **Lithium charge settings on every charger, matched.** Quattro, MultiPlus Compact, 4 MPPTs and the Orion XS
    should all use the same LiFePO4 values (from the battery maker's sheet: absorption ~14.2 V, float ~13.5 V,
@@ -330,3 +340,4 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
   off between 02:45–02:55 local → ~1 h 30 min. Baseline draw without fridge ~13 A. With fridge: ~85 A for the first ~40 min
   (fridge ≈ +72 A), then ~68 A (fridge ≈ +55 A) to the end. **≈ 95 Ah from the battery for this run** (SoC 75.6 → 65.0 %
   over 100 min = 119 Ah, minus ~22 Ah baseline). Local time = UTC − 4.
+- 2026-11-30: Fridge run log started (section above); script vic/fridge_runs.py.
