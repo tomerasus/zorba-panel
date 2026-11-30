@@ -312,3 +312,10 @@ Quattro limit: about 4000 W continuous (5000 VA) and about 350–400 A from the 
 - 2026-11-29: Compressor = **Max-Air 35, 120 V.** A Max-Air MA-35 manual: 3 HP, full load 30 A at 120 V @ 3000 psi (a distributor
   lists a 5.5 HP 110 V version; to confirm on the motor label). At 31 A limit it needed battery help; at 39 A the
   generator should carry the running load (~30 A) itself, the start surge from the battery via PowerAssist.
+- 2026-11-30 ~00:07 UTC (20:07 local), compressor running, Quattro via MK3: **AC in 101 V, 37.1 A, 3558 W, 59.6 Hz**; AC out 101 V,
+  26.6 A, 2682 W (compressor), 58.5 Hz; battery 13.63 V +66 A, bulk, 38 °C. **Diagnosis of the blinks: generator voltage
+  sags to ~101 V under load, only 4 V above the Quattro AC low-voltage disconnect (97 V); a start surge pushes it below
+  97 V → disconnect.** Settings seen: AC1 38 A (overruled by remote now ON), AC2 39 A, dynamic current limit ON, charger
+  220 A / 14.40 / 13.90 / lithium ON, weak AC off, UPS off. Next: measure generator voltage AT the generator under load
+  (generator low → Westerbeke voltage adjustment; generator OK → voltage drop in the cable run). Bridge option (owner to
+  approve): AC low disconnect 97 → ~92 V, connect 100 → ~95 V.
