@@ -364,3 +364,6 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   Watermaker has no Shelly; with the generator on, fridge/watermaker are not visible in the battery current.
 - 2026-12-01 ~16:25 local: owner heard a CLICK at the Quattro with fridge + watermaker + charging on the generator (likely the
   AC input relay: a brief disconnect/reconnect). To check: generator voltage under this combined load (Detailed tab).
+- 2026-12-01: AC input **100 V** with fridge + watermaker + full charging on the generator (owner) → only 3 V above the 97 V
+  disconnect: explains the click. Until new capacitors: Vic advises AC2 limit ~35 A on heavy-load days (raises voltage,
+  protects motors at low voltage) rather than lowering the 97 V disconnect. Owner replacing the capacitors.
