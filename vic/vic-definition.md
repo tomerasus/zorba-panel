@@ -360,3 +360,5 @@ Runs with the generator charging cannot be measured from the battery. Times loca
 - 2026-11-30: Compressor running on the generator (taps 9, 39 A) and the battery still charging ~50 A (owner).
 - 2026-11-30: **No blink on the compressor start** after capacitor taps 8 → 9 (109 V under load). Blink problem solved for
   now; no need to change the Quattro AC low-voltage disconnect. Still worth later: no-load frequency check, capacitor test.
+- 2026-12-01 (owner note, sent 2026-12-01T20:25 UTC): last ~30 min (15:55–16:25 local) fridge + watermaker + generator all on together.
+  Watermaker has no Shelly; with the generator on, fridge/watermaker are not visible in the battery current.
