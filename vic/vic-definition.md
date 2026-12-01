@@ -362,3 +362,5 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   now; no need to change the Quattro AC low-voltage disconnect. Still worth later: no-load frequency check, capacitor test.
 - 2026-12-01 (owner note, sent 2026-12-01T20:25 UTC): last ~30 min (15:55–16:25 local) fridge + watermaker + generator all on together.
   Watermaker has no Shelly; with the generator on, fridge/watermaker are not visible in the battery current.
+- 2026-12-01 ~16:25 local: owner heard a CLICK at the Quattro with fridge + watermaker + charging on the generator (likely the
+  AC input relay: a brief disconnect/reconnect). To check: generator voltage under this combined load (Detailed tab).
