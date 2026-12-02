@@ -377,3 +377,6 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   App reads 7.50 V as ~111 gal and 8.34 V as ~93 gal (difference 18 gal, real 43) → model needs recalibration. Measured:
   145 gal = 7.50 V, 102 gal = 8.34 V (≈ 51 gal per volt between them). Sender voltage also follows battery voltage (supply
   ~13–14 V): a ratio to battery V would be steadier. App change = owner decision.
+- 2026-12-02: **Fuel gauge calibrated and live** (main 772fd92, app BUILD 2026-12-02.1): FUEL_CAL = 7.50 V → 145 gal, 8.34 V → 102 gal;
+  straight line between, same slope below 102 gal as an estimate (empty ≈ 10.3 V). Master copy + refuel log + how-to:
+  **FUEL-CALIBRATION.md** on main. Owner: refuel every few months → add a point and recalculate.
