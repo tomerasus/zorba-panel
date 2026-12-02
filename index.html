@@ -899,21 +899,29 @@ function tankLights(k,v){
 const TANK_ANG=Array.from({length:8},(_,i)=>(235+i*250/7)%360);
 const WAVES='<svg class="waves" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 4c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.5 5-1M2 9c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.5 5-1M2 14c2.5-2 5-2 7.5 0s5 2 7.5 0 4-1.5 5-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const PUMP='<svg class="waves" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M7 7h6v4H7zM15 9h2l2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-// fuel gauge (owner 2026-11-29: "take a calculated guess and make it active until our forthcoming refuel").
-// Sender WEMA 240 Ω empty .. 33 Ω full (black = sensor) on the Add-on of 192.168.1.162 through 10k/10k (÷2), in series with
-// the gauge on ~13.1 V. Gauge resistance fitted from the owner's ~100 gal at 8.05 V (= 61 Ω); the model then gave 8.18 V for
-// 97 gal and 8.10–8.15 V was measured after the 3 gal engine run. ESTIMATE ONLY until the fuel-station fill (calibrate then).
+// fuel gauge: sender WEMA 240 Ω empty .. 33 Ω full (black = sensor) on the Add-on of 192.168.1.162 through 10k/10k (÷2).
+// The sender volts go DOWN as the tank fills. Tank 145 gal.
+// ██ CALIBRATION = FUEL_CAL, from real refuels. Master copy and refuel log: FUEL-CALIBRATION.md (keep both the same).
+// Refuel 2026-12-02 (owner): 8.34 V before, +43 gal to the very top → 7.50 V (house battery 13.33 V both times).
+// Between two points: straight line. Below the lowest point: the same slope, extended down to 0 gal (ESTIMATE, not measured
+// yet — it puts empty at ~10.3 V, close to what a 240 Ω sender should give). Each refuel adds a point here and in the .md.
 // Lights like the water gauges: red always on; light n+1 on from FUEL_STEP[n-1] gal; smoothed over the last ~1 min.
-const FUEL={VS:13.1,CAP:145,R_E:240,R_F:33,RG:61.0}, FUEL_STEP=[15,25,45,65,85,105,125];
-const fuelGal=v=>{ if(v==null||v<=0||v>=FUEL.VS) return null; const r=FUEL.RG*v/(FUEL.VS-v);
-  return Math.max(0,Math.min(FUEL.CAP,(FUEL.R_E-r)/(FUEL.R_E-FUEL.R_F)*FUEL.CAP)); };
+const FUEL_CAP=145, FUEL_STEP=[15,25,45,65,85,105,125];
+const FUEL_CAL=[{v:7.50,g:145},{v:8.34,g:102}];   // measured points, sender volts → gallons
+const FUEL_MEASURED_MIN=Math.min(...FUEL_CAL.map(p=>p.g));   // below this the gauge is an extrapolated estimate
+const fuelGal=v=>{ if(v==null||v<=0||v>=13) return null;
+  const p=FUEL_CAL.slice().sort((a,b)=>a.v-b.v); let a=p[0], b=p[1];
+  for(let i=1;i<p.length;i++){a=p[i-1];b=p[i]; if(v<=b.v) break;}
+  if(v>b.v){a=p[p.length-2];b=p[p.length-1];}           // below the lowest measured point: keep the last slope
+  const g=a.g+(b.g-a.g)*(v-a.v)/(b.v-a.v);
+  return Math.max(0,Math.min(FUEL_CAP,g)); };
 const fuelBuf=[];   // [time, sender V] of the last minute
 function fuelHtml(it){ const k=it.tank, d=dev(it.id), sv=d.raw!=null?d.raw*2:null, now=Date.now();
   if(sv!=null&&(!fuelBuf.length||fuelBuf[fuelBuf.length-1][1]!==sv||now-fuelBuf[fuelBuf.length-1][0]>4e3)) fuelBuf.push([now,sv]);
   while(fuelBuf.length&&now-fuelBuf[0][0]>60e3) fuelBuf.shift();
   const s=fuelBuf.map(x=>x[1]).sort((x,y)=>x-y), vm=s.length?s[Math.floor(s.length/2)]:null, g=fuelGal(vm);
   const n=g==null?null:1+FUEL_STEP.filter(x=>g>=x).length;
-  return `<div class="tank ${n==null?'off':''}" title="Fuel tank · ≈ ${g==null?'?':Math.round(g)} gal (estimate until the fuel-station fill) · sender ${vm==null?'no data':fmt(vm,2)+' V'}"><div class="dwrap"><div class="nums">${tankNums(k)}</div><div class="dial">${tankLeds(n,k)}${PUMP}</div></div></div>`; }
+  return `<div class="tank ${n==null?'off':''}" title="Fuel tank · ≈ ${g==null?'?':Math.round(g)} gal (${g!=null&&g>=FUEL_MEASURED_MIN?'calibrated at the refuel':'estimate: below the calibrated range'}) · sender ${vm==null?'no data':fmt(vm,2)+' V'}"><div class="dwrap"><div class="nums">${tankNums(k)}</div><div class="dial">${tankLeds(n,k)}${PUMP}</div></div></div>`; }
 // each tank's gauge: live while its tank is connected, otherwise its last reading (kept on this phone), dimmed
 function tankHtml(it){
   if(it.tank==='fuel') return fuelHtml(it);
@@ -1193,7 +1201,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 // ---- self-update: an installed app can stay open for days, so look for a newer published version
 // every 2 min and whenever the app comes back to the screen; reload when found (never mid-drag).
 // BUILD must change on every publish.
-const BUILD='2026-11-29.1';
+const BUILD='2026-12-02.1';
 async function checkUpdate(){
   if(!netOk()||!navigator.onLine||dragging||arranging) return;
   try{ const t=await (await fetch('./index.html?u='+Date.now(),{cache:'no-store'})).text();
