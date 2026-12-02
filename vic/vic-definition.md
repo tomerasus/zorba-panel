@@ -367,3 +367,5 @@ Runs with the generator charging cannot be measured from the battery. Times loca
 - 2026-12-01: AC input **100 V** with fridge + watermaker + full charging on the generator (owner) → only 3 V above the 97 V
   disconnect: explains the click. Until new capacitors: Vic advises AC2 limit ~35 A on heavy-load days (raises voltage,
   protects motors at low voltage) rather than lowering the 97 V disconnect. Owner replacing the capacitors.
+- 2026-12-02 09:54 local: refuel starting. Fuel sender (recorder, raw × 2) **8.34 V before refuel**. Recorder logs fuelV every
+  ~10 min in history.json (col 7). Owner to give gallons added (and pump readings with times if possible) → calibration.
