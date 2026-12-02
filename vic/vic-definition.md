@@ -369,3 +369,7 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   protects motors at low voltage) rather than lowering the 97 V disconnect. Owner replacing the capacitors.
 - 2026-12-02 09:54 local: refuel starting. Fuel sender (recorder, raw × 2) **8.34 V before refuel**. Recorder logs fuelV every
   ~10 min in history.json (col 7). Owner to give gallons added (and pump readings with times if possible) → calibration.
+- 2026-12-02 refuel: **43 gal added**, tank (maybe) full. Fuel sender: 8.34 V before (09:54 local) → 8.12 (09:55) → 7.84 (10:00–10:05)
+  → **7.50 V after (10:15)**. Direction: **voltage goes DOWN as the tank fills.** Calibration points: full ≈ 7.50 V; full − 43 gal
+  ≈ 8.34 V. Tank capacity needed to turn this into gallons. (Earlier note "7.6 V at ~100 gal" was an estimate.) Re-read after
+  the fuel settles.
