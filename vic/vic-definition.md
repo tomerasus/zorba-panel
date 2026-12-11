@@ -380,3 +380,10 @@ Runs with the generator charging cannot be measured from the battery. Times loca
 - 2026-12-02: **Fuel gauge calibrated and live** (main 772fd92, app BUILD 2026-12-02.1): FUEL_CAL = 7.50 V → 145 gal, 8.34 V → 102 gal;
   straight line between, same slope below 102 gal as an estimate (empty ≈ 10.3 V). Master copy + refuel log + how-to:
   **FUEL-CALIBRATION.md** on main. Owner: refuel every few months → add a point and recalculate.
+- 2026-12-11 **Week report (Dec 4–10, recorder data; no daily reports were run in between — Vic only runs in chat):**
+  Base load (night, fridge off) median 14.2 A (12–16) ≈ 340 Ah/day. Fridge: 3 runs/day × ~90 min (on 19 % of the time),
+  ~72 A → ~55 A, clean runs 90–112 Ah (median ~95) → ≈ 285 Ah/day. House use ≈ 650–750 Ah/day. Solar 124–168 Ah on sunny
+  days (32 on Dec 8). Generator 2.0–5.2 h/day (avg ~3.4 h), 336–774 Ah into battery; battery charge during generator median
+  ~155–175 A, peaks 200–239 A. Alternator 46 Ah on Dec 8 and Dec 10. SoC lows 19–58 %, week drifted 81 → 66 %.
+  Water heater on ~1 % of the time. Fridge ≈ 70 A at 13.2 V ≈ 900 W DC ≈ 800 W AC: large for a fridge/freezer — check its
+  nameplate watts, seals, condenser airflow, thermostat.
