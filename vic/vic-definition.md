@@ -387,3 +387,7 @@ Runs with the generator charging cannot be measured from the battery. Times loca
   ~155–175 A, peaks 200–239 A. Alternator 46 Ah on Dec 8 and Dec 10. SoC lows 19–58 %, week drifted 81 → 66 %.
   Water heater on ~1 % of the time. Fridge ≈ 70 A at 13.2 V ≈ 900 W DC ≈ 800 W AC: large for a fridge/freezer — check its
   nameplate watts, seals, condenser airflow, thermostat.
+- 2026-12-11 **Daily consumption (Ah/day, generator hours filled with base 14.2 A + 95 Ah per hidden fridge run):**
+  Dec 4 827 · Dec 5 801 · Dec 6 733 · Dec 7 837 · Dec 8 660 · Dec 9 727 · Dec 10 801 → **average ≈ 770 Ah/day** (660–840).
+  Split: base ≈ 340, fridge ≈ 285 (3 runs; 384 on Dec 4 with 4 runs), other ≈ 50–280 (avg ~140).
+  **Fridge per 24 h ≈ 285 Ah** (3 × ~95 Ah, each ~90 min at ~72 → ~55 A).
