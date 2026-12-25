@@ -650,7 +650,7 @@ function cloud(path,params={},cfg){
     const r=await fetch(c.server+path,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({...params,auth_key:c.key})});
     const j=await r.json().catch(()=>({isok:false,errors:{http:r.status}}));
     await new Promise(res=>setTimeout(res,1100));
-    if(!j.isok) throw new Error(j.errors?.wrong_auth_key!==undefined||r.status===401?'Wrong key or server':JSON.stringify(j.errors||r.status));
+    if(!j.isok) throw new Error(j.errors?.wrong_auth_key!==undefined||j.errors?.invalid_token!==undefined||r.status===401?'Shelly key is old or wrong: copy the new key from the Shelly app (User settings → Authorization cloud key) into ⚙ → Connect':JSON.stringify(j.errors||r.status));
     return j.data;
   };
   const p=queue.then(run,run); queue=p.catch(()=>{}); return p;
@@ -1201,7 +1201,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 // ---- self-update: an installed app can stay open for days, so look for a newer published version
 // every 2 min and whenever the app comes back to the screen; reload when found (never mid-drag).
 // BUILD must change on every publish.
-const BUILD='2026-12-02.1';
+const BUILD='2026-12-25.1';
 async function checkUpdate(){
   if(!netOk()||!navigator.onLine||dragging||arranging) return;
   try{ const t=await (await fetch('./index.html?u='+Date.now(),{cache:'no-store'})).text();
