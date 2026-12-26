@@ -957,7 +957,7 @@ const sirenSvg=w=>`<svg class="siren ${w==='wet'?'on':w==='unknown'?'unk':''}" v
   <path class="dome" d="M8 23 V15 a8 8 0 0 1 16 0 V23 Z"/>
   <ellipse class="shine" cx="12.5" cy="13" rx="1.6" ry="3"/>
   <rect class="base" x="5" y="23" width="22" height="5" rx="1.5"/></svg>`;
-let lastOk=0, lastErr='';
+let lastOk=0, lastErr='', keyAsked=false;
 // age of the live battery data: the older of "BMV values last changed" and "phone last reached the cloud"
 // (the device's own timestamp stays fresh even when a script on it has stopped, so it is not used)
 function boatAge(){ if(!S.bmv||!S.bmv.liveAt||!lastOk) return Infinity; return Math.max(Date.now()-S.bmv.liveAt, Date.now()-lastOk); }
@@ -1096,7 +1096,10 @@ async function refresh(){
     lastData=data; R=shape(data); lastOk=Date.now(); lastErr='';
     S=deaden(R); record(S.bmv);
     for(const id in pending){ if(!!dev(id).on===pending[id].on || Date.now()-pending[id].t>20000) delete pending[id]; }
-  }catch(e){ lastErr=link==='local'||NATIVE?('Boat not reachable: '+e.message):navigator.onLine?('Shelly Cloud error: '+e.message):'No internet on this phone'; }
+  }catch(e){ lastErr=link==='local'||NATIVE?('Boat not reachable: '+e.message):navigator.onLine?('Shelly Cloud error: '+e.message):'No internet on this phone';
+    // old/wrong Shelly key (e.g. after a Shelly account password change): open Connect once, with the reason
+    if(/Shelly key is old/.test(e.message)&&!keyAsked&&$('#setup').hidden){ keyAsked=true; $('#settingsBtn').onclick();
+      $('#cfgMsg').textContent=e.message; requestAnimationFrame(()=>$('#connectSet').scrollIntoView({block:'start'})); } }
   updateConn(); renderNet();
   polling=false;
   if(!dragging) render();
@@ -1201,7 +1204,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 // ---- self-update: an installed app can stay open for days, so look for a newer published version
 // every 2 min and whenever the app comes back to the screen; reload when found (never mid-drag).
 // BUILD must change on every publish.
-const BUILD='2026-12-25.1';
+const BUILD='2026-12-26.1';
 async function checkUpdate(){
   if(!netOk()||!navigator.onLine||dragging||arranging) return;
   try{ const t=await (await fetch('./index.html?u='+Date.now(),{cache:'no-store'})).text();
